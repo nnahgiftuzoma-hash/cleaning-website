@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#102a3a">
+  <title>Admin sign in | Solace Home Care</title>
+  <link rel="stylesheet" href="./admin.css">
+  <script src="./login.js" defer></script>
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <a class="admin-brand login-brand" href="/" aria-label="Solace Home Care homepage">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>SOLACE<small>HOME CARE</small></span>
+    </a>
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="login-emblem" aria-hidden="true">✦</div>
+      <p class="login-kicker">PRIVATE ADMIN PORTAL</p>
+      <h1 id="login-title">Welcome back.</h1>
+      <p class="login-intro">Sign in to manage bookings, customers and enquiries.</p>
+      <form id="login-form" class="login-form">
+        <label for="login-email">Email address</label>
+        <input id="login-email" name="email" type="email" autocomplete="username" maxlength="254" required>
+        <label for="login-password">Password</label>
+        <div class="password-field">
+          <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+          <button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false">Show</button>
+        </div>
+        <p id="login-error" class="login-error" role="alert" hidden></p>
+        <button id="login-submit" class="admin-button admin-button--primary login-submit" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+      </form>
+      <p class="login-security"><span aria-hidden="true">◈</span> Protected admin access · Your session is private</p>
+    </section>
+    <a class="login-home-link" href="/">← Back to Solace Home Care</a>
+    <span class="login-decoration login-decoration--one" aria-hidden="true"></span>
+    <span class="login-decoration login-decoration--two" aria-hidden="true"></span>
+  </main>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#102a3a">
+  <title>Dashboard | Solace Home Care</title>
+  <link rel="stylesheet" href="./admin.css">
+  <script src="./dashboard.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <div class="admin-layout">
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
+    <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin navigation">
+      <a class="admin-brand sidebar-brand" href="/" aria-label="Solace Home Care homepage">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>SOLACE<small>HOME CARE</small></span>
+      </a>
+      <p class="sidebar-label">WORKSPACE</p>
+      <nav class="sidebar-nav" aria-label="Dashboard sections">
+        <button class="sidebar-link is-active" type="button" data-view="overview"><span class="nav-icon" aria-hidden="true">⌂</span>Overview</button>
+        <button class="sidebar-link" type="button" data-view="bookings"><span class="nav-icon" aria-hidden="true">▤</span>Bookings<span class="nav-count" id="pending-nav-count" hidden>0</span></button>
+        <button class="sidebar-link" type="button" data-view="customers"><span class="nav-icon" aria-hidden="true">◉</span>Customers</button>
+        <button class="sidebar-link" type="button" data-view="services"><span class="nav-icon" aria-hidden="true">✳</span>Services</button>
+        <button class="sidebar-link" type="button" data-view="enquiries"><span class="nav-icon" aria-hidden="true">✉</span>Enquiries</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="admin-profile">
+          <span class="profile-avatar" aria-hidden="true">S</span>
+          <span class="profile-copy"><strong>Administrator</strong><small id="sidebar-email">Signed in</small></span>
+        </div>
+        <button class="sidebar-logout" id="logout-button" type="button"><span aria-hidden="true">↪</span> Sign out</button>
+        <a class="sidebar-site-link" href="/" target="_blank" rel="noreferrer">View public website <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button class="icon-button mobile-menu-button" id="sidebar-toggle" type="button" aria-label="Open dashboard navigation" aria-expanded="false">☰</button>
+        <div class="topbar-context"><span class="topbar-dot"></span><span>Solace Home Care</span><span class="topbar-divider">/</span><span id="topbar-section">Overview</span></div>
+        <div class="topbar-right"><span class="topbar-date" id="current-date"></span><span class="topbar-avatar" aria-hidden="true">S</span></div>
+      </header>
+
+      <main class="dashboard-content">
+        <section class="view-panel is-visible" id="view-overview" aria-labelledby="overview-title">
+          <div class="page-heading">
+            <div><p class="page-eyebrow">YOUR BUSINESS AT A GLANCE</p><h1 id="overview-title">Good morning<span class="heading-period">.</span></h1><p class="page-subtitle">Here’s what’s happening with your bookings.</p></div>
+            <button class="admin-button admin-button--primary" type="button" data-view-link="bookings">View bookings <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card stat-card--total"><div class="stat-card-top"><span>Total bookings</span><span class="stat-icon" aria-hidden="true">▤</span></div><strong id="stat-total">—</strong><small>All time</small></article>
+            <article class="stat-card"><div class="stat-card-top"><span>Pending</span><span class="stat-icon stat-icon--gold" aria-hidden="true">◷</span></div><strong id="stat-pending">—</strong><small>Awaiting your review</small></article>
+            <article class="stat-card"><div class="stat-card-top"><span>Approved</span><span class="stat-icon stat-icon--green" aria-hidden="true">✓</span></div><strong id="stat-approved">—</strong><small>Upcoming visits</small></article>
+            <article class="stat-card"><div class="stat-card-top"><span>Completed</span><span class="stat-icon stat-icon--blue" aria-hidden="true">✦</span></div><strong id="stat-completed">—</strong><small>Care delivered</small></article>
+          </div>
+          <div class="overview-grid">
+            <section class="panel activity-panel" aria-labelledby="activity-title">
+              <div class="panel-heading"><div><h2 id="activity-title">Booking activity</h2><p>New booking requests over the last 7 days</p></div><span class="panel-badge">Last 7 days</span></div>
+              <div class="chart-area" id="bookings-chart" aria-label="Booking activity chart"></div>
+            </section>
+            <section class="panel attention-panel" aria-labelledby="attention-title">
+              <div class="panel-heading"><div><h2 id="attention-title">Needs your attention</h2><p>Requests waiting for a decision</p></div><span class="attention-count" id="attention-count">—</span></div>
+              <div id="pending-preview" class="pending-preview"></div>
+              <button class="panel-link" type="button" data-view-link="bookings">Review pending bookings <span aria-hidden="true">→</span></button>
+            </section>
+          </div>
+          <section class="panel recent-panel" aria-labelledby="recent-title">
+            <div class="panel-heading"><div><h2 id="recent-title">Recent bookings</h2><p>Your latest customer requests</p></div><button class="panel-link" type="button" data-view-link="bookings">All bookings <span aria-hidden="true">→</span></button></div>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>Customer</th><th>Service</th><th>Preferred date</th><th>Status</th><th></th></tr></thead><tbody id="recent-bookings"></tbody></table></div>
+          </section>
+        </section>
+
+        <section class="view-panel" id="view-bookings" aria-labelledby="bookings-title" hidden>
+          <div class="page-heading"><div><p class="page-eyebrow">CUSTOMER SCHEDULING</p><h1 id="bookings-title">Bookings</h1><p class="page-subtitle">Review requests and keep every visit on track.</p></div><span class="result-total" id="booking-result-total">0 bookings</span></div>
+          <section class="panel filter-panel" aria-label="Filter bookings">
+            <label class="search-field"><span class="sr-only">Search bookings</span><span aria-hidden="true">⌕</span><input id="booking-search" type="search" placeholder="Search customer, email, service..." autocomplete="off"></label>
+            <select id="booking-status-filter" aria-label="Filter by status"><option value="all">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="completed">Completed</option></select>
+            <select id="booking-service-filter" aria-label="Filter by service"><option value="">All services</option></select>
+            <label class="date-filter"><span>Date</span><input id="booking-date-filter" type="date" aria-label="Filter by preferred date"></label>
+          </section>
+          <section class="panel table-panel"><div class="table-wrap"><table class="data-table"><thead><tr><th>Customer</th><th>Service</th><th>Preferred date &amp; time</th><th>Status</th><th class="actions-heading">Actions</th></tr></thead><tbody id="bookings-table"></tbody></table></div><div class="table-footer"><span id="bookings-range">Showing 0 bookings</span><div class="pagination"><button class="icon-button" id="bookings-prev" type="button" aria-label="Previous page" disabled>‹</button><button class="icon-button" id="bookings-next" type="button" aria-label="Next page" disabled>›</button></div></div></section>
+        </section>
+
+        <section class="view-panel" id="view-customers" aria-labelledby="customers-title" hidden>
+          <div class="page-heading"><div><p class="page-eyebrow">PEOPLE WE CARE FOR</p><h1 id="customers-title">Customers</h1><p class="page-subtitle">Contact details from booking and quote requests.</p></div><span class="result-total" id="customer-result-total">0 customers</span></div>
+          <section class="panel filter-panel filter-panel--single"><label class="search-field"><span class="sr-only">Search customers</span><span aria-hidden="true">⌕</span><input id="customer-search" type="search" placeholder="Search by name, email or phone..." autocomplete="off"></label></section>
+          <section class="panel table-panel"><div class="table-wrap"><table class="data-table"><thead><tr><th>Customer</th><th>Email</th><th>Phone</th><th>Bookings</th><th>Enquiries</th><th>Last activity</th><th></th></tr></thead><tbody id="customers-table"></tbody></table></div></section>
+        </section>
+
+        <section class="view-panel" id="view-services" aria-labelledby="services-title" hidden>
+          <div class="page-heading"><div><p class="page-eyebrow">WHAT WE DO</p><h1 id="services-title">Services</h1><p class="page-subtitle">Manage the services customers can request.</p></div><button class="admin-button admin-button--primary" id="add-service-button" type="button"><span aria-hidden="true">＋</span> Add service</button></div>
+          <div class="service-admin-grid" id="services-grid"></div>
+        </section>
+
+        <section class="view-panel" id="view-enquiries" aria-labelledby="enquiries-title" hidden>
+          <div class="page-heading"><div><p class="page-eyebrow">QUOTE REQUESTS</p><h1 id="enquiries-title">Enquiries</h1><p class="page-subtitle">Follow up on people interested in a quote.</p></div><span class="result-total" id="enquiry-result-total">0 enquiries</span></div>
+          <section class="panel filter-panel"><label class="search-field"><span class="sr-only">Search enquiries</span><span aria-hidden="true">⌕</span><input id="enquiry-search" type="search" placeholder="Search name, email or service..." autocomplete="off"></label><select id="enquiry-status-filter" aria-label="Filter enquiries"><option value="all">All enquiries</option><option value="new">New</option><option value="contacted">Contacted</option><option value="closed">Closed</option></select></section>
+          <section class="panel table-panel"><div class="table-wrap"><table class="data-table"><thead><tr><th>Customer</th><th>Interested in</th><th>Message</th><th>Received</th><th>Status</th><th>Update status</th></tr></thead><tbody id="enquiries-table"></tbody></table></div></section>
+        </section>
+      </main>
+      <footer class="dashboard-footer"><span>Solace Home Care · Private admin workspace</span><span>Customer information is visible to authorized administrators only.</span></footer>
+    </div>
+  </div>
+
+  <dialog class="admin-dialog" id="booking-dialog" aria-labelledby="booking-dialog-title">
+    <div class="dialog-heading"><div><p class="page-eyebrow">BOOKING DETAILS</p><h2 id="booking-dialog-title">Booking</h2></div><button class="icon-button dialog-close" type="button" aria-label="Close booking details">×</button></div>
+    <div id="booking-detail-content" class="dialog-content"></div>
+    <div id="booking-detail-actions" class="dialog-actions"></div>
+  </dialog>
+
+  <dialog class="admin-dialog" id="customer-dialog" aria-labelledby="customer-dialog-title">
+    <div class="dialog-heading"><div><p class="page-eyebrow">CUSTOMER PROFILE</p><h2 id="customer-dialog-title">Customer</h2></div><button class="icon-button dialog-close" type="button" aria-label="Close customer details">×</button></div>
+    <div id="customer-detail-content" class="dialog-content"></div>
+  </dialog>
+
+  <dialog class="admin-dialog admin-dialog--narrow" id="service-dialog" aria-labelledby="service-dialog-title">
+    <form id="service-form">
+      <div class="dialog-heading"><div><p class="page-eyebrow">SERVICE CATALOG</p><h2 id="service-dialog-title">Add a service</h2></div><button class="icon-button dialog-close" type="button" aria-label="Close service form">×</button></div>
+      <input id="service-id" type="hidden">
+      <label class="admin-field"><span>Service name</span><input id="service-name" name="name" maxlength="100" required minlength="2" placeholder="e.g. Window cleaning"></label>
+      <label class="admin-field"><span>Description <small>(optional)</small></span><textarea id="service-description" name="description" rows="4" maxlength="500" placeholder="A short description customers will understand"></textarea></label>
+      <p class="dialog-error" id="service-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="admin-button admin-button--quiet dialog-close" type="button">Cancel</button><button class="admin-button admin-button--primary" id="service-save" type="submit">Save service</button></div>
+    </form>
+  </dialog>
+
+  <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+</body>
+</html>
