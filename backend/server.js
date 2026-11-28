@@ -12,7 +12,7 @@ const adminRouter = require('./routes/admin');
 const { getSessionAdmin, requireAdmin, requireAdminPage, requireSameOrigin } = require('./middleware/admin-auth');
 
 const app = express();
-const host = process.env.HOST || '127.0.0.1';
+const host = process.env.HOST || '0.0.0.0';
 const port = Number(process.env.PORT) || 3000;
 const frontendDirectory = path.join(__dirname, '..', 'frontend');
 const sessionLifetime = 8 * 60 * 60 * 1000;
